@@ -14,7 +14,7 @@ if (gallery) {
       slide.hidden = i !== index;
       slide.classList.toggle('is-entering', entering);
     });
-    gallery.querySelector('[data-count]').textContent = String(index + 1).padStart(2, '0') + ' / 03';
+    gallery.querySelector('[data-count]').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     pause.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
   };
   const schedule = () => {

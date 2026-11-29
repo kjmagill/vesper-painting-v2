@@ -1,0 +1,218 @@
+[
+  {
+    "name": "coastal-kitchen",
+    "source": "NewYorkAve-14.JPEG",
+    "width": 5669,
+    "height": 3779,
+    "originalBytes": 11148957,
+    "variants": [
+      {
+        "file": "coastal-kitchen-640.webp",
+        "width": 640,
+        "height": 426,
+        "bytes": 210056
+      },
+      {
+        "file": "coastal-kitchen-1200.webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 731388
+      },
+      {
+        "file": "coastal-kitchen-2000.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 2154504
+      }
+    ]
+  },
+  {
+    "name": "ceiling-detail",
+    "source": "NewYorkAve-16.JPEG",
+    "width": 5866,
+    "height": 3911,
+    "originalBytes": 10258399,
+    "variants": [
+      {
+        "file": "ceiling-detail-640.webp",
+        "width": 640,
+        "height": 426,
+        "bytes": 201012
+      },
+      {
+        "file": "ceiling-detail-1200.webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 682554
+      },
+      {
+        "file": "ceiling-detail-2000.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 1990482
+      }
+    ]
+  },
+  {
+    "name": "green-built-ins",
+    "source": "NewYorkAve-18.JPEG",
+    "width": 5930,
+    "height": 3953,
+    "originalBytes": 19031939,
+    "variants": [
+      {
+        "file": "green-built-ins-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 262854
+      },
+      {
+        "file": "green-built-ins-1200.webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 915110
+      },
+      {
+        "file": "green-built-ins-2000.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 2758870
+      }
+    ]
+  },
+  {
+    "name": "blue-bathroom",
+    "source": "NewYorkAve-23.JPEG",
+    "width": 3796,
+    "height": 5694,
+    "originalBytes": 14607595,
+    "variants": [
+      {
+        "file": "blue-bathroom-640.webp",
+        "width": 640,
+        "height": 960,
+        "bytes": 520450
+      },
+      {
+        "file": "blue-bathroom-1200.webp",
+        "width": 1200,
+        "height": 1800,
+        "bytes": 2001128
+      },
+      {
+        "file": "blue-bathroom-2000.webp",
+        "width": 2000,
+        "height": 3000,
+        "bytes": 6201648
+      }
+    ]
+  },
+  {
+    "name": "staircase",
+    "source": "NewYorkAve-26.JPEG",
+    "width": 5943,
+    "height": 3962,
+    "originalBytes": 11856860,
+    "variants": [
+      {
+        "file": "staircase-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 222598
+      },
+      {
+        "file": "staircase-1200.webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 733138
+      },
+      {
+        "file": "staircase-2000.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 2076126
+      }
+    ]
+  },
+  {
+    "name": "white-paneling",
+    "source": "NewYorkAve-31.JPEG",
+    "width": 5193,
+    "height": 3462,
+    "originalBytes": 8180920,
+    "variants": [
+      {
+        "file": "white-paneling-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 157278
+      },
+      {
+        "file": "white-paneling-1200.webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 569466
+      },
+      {
+        "file": "white-paneling-2000.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 1720802
+      }
+    ]
+  },
+  {
+    "name": "porch-exterior",
+    "source": "NewYorkAve-76.JPEG",
+    "width": 5475,
+    "height": 3650,
+    "originalBytes": 14695797,
+    "variants": [
+      {
+        "file": "porch-exterior-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 361084
+      },
+      {
+        "file": "porch-exterior-1200.webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 1190492
+      },
+      {
+        "file": "porch-exterior-2000.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 3274018
+      }
+    ]
+  },
+  {
+    "name": "wood-door",
+    "source": "66.JPEG",
+    "width": 5605,
+    "height": 3737,
+    "originalBytes": 11578079,
+    "variants": [
+      {
+        "file": "wood-door-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 349760
+      },
+      {
+        "file": "wood-door-1200.webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 1111572
+      },
+      {
+        "file": "wood-door-2000.webp",
+        "width": 2000,
+        "height": 1333,
+        "bytes": 2884988
+      }
+    ]
+  }
+]

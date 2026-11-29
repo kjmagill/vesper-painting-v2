@@ -34,7 +34,10 @@ if (navigation) {
   });
   navigation.querySelectorAll('a:not(.btn)').forEach((link) => {
     const url = new URL(link.href);
-    if (url.pathname === location.pathname && !url.hash) link.setAttribute('aria-current', 'page');
+    const normalize = (path) => path.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '');
+    if (url.origin === location.origin && normalize(url.pathname) === normalize(location.pathname) && !url.hash) {
+      link.setAttribute('aria-current', 'page');
+    }
   });
 }
 
@@ -46,3 +49,25 @@ quoteForm?.addEventListener('submit', (event) => {
   const status = document.querySelector('#form-status');
   status.textContent = 'Your details are ready, but online delivery is not connected yet. Please call 609.408.2172 or email hello@vesperpainting.com. Nothing has been sent.';
 });
+
+// Regular image links remain usable if scripting or dialog support is unavailable.
+const photoDialog = document.querySelector('.photo-dialog');
+if (photoDialog && typeof photoDialog.showModal === 'function') {
+  document.querySelectorAll('[data-project-photo]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = photoDialog.querySelector('img');
+      image.src = link.href;
+      image.alt = link.closest('article').querySelector('img').alt;
+      photoDialog.querySelector('figcaption').textContent = link.dataset.photoCaption;
+      photoDialog.showModal();
+    });
+  });
+  photoDialog.querySelector('button').addEventListener('click', () => photoDialog.close());
+  photoDialog.addEventListener('click', (event) => {
+    if (event.target !== photoDialog) return;
+    const box = photoDialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) photoDialog.close();
+  });
+}
