@@ -84,3 +84,19 @@ if (photoDialog && typeof photoDialog.showModal === 'function') {
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) photoDialog.close();
   });
 }
+// Native details remain fully usable without JavaScript; filters are progressive enhancement.
+const faqFilters = document.querySelector('.faq-filters');
+if (faqFilters) {
+  const items = [...document.querySelectorAll('[data-faq-topic]')];
+  const buttons = [...faqFilters.querySelectorAll('button')];
+  faqFilters.hidden = false;
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const topic = button.dataset.faqFilter;
+    buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    items.forEach((item) => { item.hidden = topic !== 'all' && item.dataset.faqTopic !== topic; });
+    document.querySelector('.faq-count').textContent = `${items.filter((item) => !item.hidden).length} questions`;
+  }));
+}
+document.querySelectorAll('[data-current-year]').forEach((element) => {
+  element.textContent = new Date().getFullYear();
+});
