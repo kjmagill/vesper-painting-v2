@@ -218,6 +218,18 @@ footer p:last-child { font-size: .8125rem; }
 
 .mobile-gallery-hint { display: none; }
 
+/* Give desktop headings presence without enlarging card or mobile text. */
+@media (min-width: 901px) {
+  :root {
+    --type-title: clamp(3.5rem, 4.6vw, 4.5rem);
+    --type-section: clamp(2.5rem, 3.4vw, 3.25rem);
+  }
+  .home-intro h1 { max-width: 20ch; }
+  .section-heading h2 { max-width: 22ch; }
+  .contact-grid aside h2 { font-size: clamp(2rem, 2.7vw, 2.75rem); }
+  .showcase figcaption { font-size: clamp(2.5rem, 3.5vw, 3.5rem); }
+}
+
 /* Phone layouts are composed independently from the desktop grids. */
 @media (max-width: 760px) {
   :root { --section-space: 2.75rem; --gutter: 1.25rem; scroll-padding-top: 6rem; }
