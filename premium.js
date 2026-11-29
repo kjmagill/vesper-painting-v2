@@ -24,7 +24,20 @@ if (navigation) {
     }
   });
   navigation.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setOpen(false);
+    const link = event.target.closest('a');
+    if (!link) return;
+    setOpen(false);
+    const target = new URL(link.href);
+    if (target.hash && (target.pathname === location.pathname || (target.pathname.endsWith('/index.html') && location.pathname === '/'))) {
+      const section = document.getElementById(target.hash.slice(1));
+      if (section) {
+        section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+      }
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!masthead.contains(event.target)) setOpen(false);
   });
   const mobile = matchMedia('(max-width: 900px)');
   mobile.addEventListener('change', () => {

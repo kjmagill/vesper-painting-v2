@@ -102,3 +102,196 @@ footer nav { margin-top: 1.25rem; font-size: .85rem; line-height: 2; }
 @media (prefers-reduced-motion: reduce) {
   .photo-service:hover img { transform: none; }
 }
+
+/* Shared type scale: page titles, section headings, then card headings. */
+:root {
+  --font-body: 'Public Sans', sans-serif;
+  --font-heading: 'Barlow', sans-serif;
+  --type-title: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --type-section: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+  --type-card: clamp(1.25rem, 1.1rem + .45vw, 1.5rem);
+  --section-space: clamp(3rem, 6vw, 5rem);
+  --layout-gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+body { font-family: var(--font-body); font-size: 1rem; line-height: 1.65; }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+h1, .home-intro h1, .intro:not(.home-intro) h1 {
+  font-size: var(--type-title); line-height: 1.08; max-width: 24ch; margin: 0 0 1.5rem;
+}
+h2, .split h2, .shore-planning h2, .section-heading h2, .contact-grid aside h2 {
+  font-size: var(--type-section); line-height: 1.15; max-width: 27ch; margin: 0 0 1.25rem;
+}
+h3, .cards article h3, .photo-service h3, .project-card h3, .service-card h3, .planning-list h3 {
+  font-size: var(--type-card); line-height: 1.25; margin: .75rem 0 .6rem;
+}
+p { margin: 0 0 1.15rem; max-width: 60ch; }
+section { padding-block: var(--section-space); }
+.eyebrow { font-size: .75rem; line-height: 1.5; font-weight: 600; letter-spacing: .1em; margin: 0 0 .85rem; }
+.lead, .home-intro .lead, .intro:not(.home-intro) .lead { font-size: 1.125rem; line-height: 1.7; margin: 0 0 1.5rem; }
+.home-intro .lead { max-width: 42ch; }
+.home-intro { padding-block: var(--section-space); column-gap: var(--layout-gap); row-gap: 0; grid-template-columns: 1.15fr 1fr; align-items: start; }
+.home-intro h1 { margin: 0; }
+.home-intro > .text-link { margin-top: 1rem; margin-bottom: 0; }
+main > .intro:not(.home-intro) { padding-block: var(--section-space); }
+.intro:not(.home-intro) h1 { max-width: 26ch; }
+.intro > a:first-child:not(.btn) { margin-bottom: 1.2rem; font-size: .875rem; }
+.btn, .masthead nav a, .text-link, .photo-service .service-link { font-size: .9375rem; line-height: 1.4; letter-spacing: 0; }
+.btn { padding: .85rem 1.4rem; min-height: 48px; }
+.text-link { margin: .8rem 0 0; padding-block: .5rem; }
+.masthead { min-height: 96px; padding-block: .85rem; }
+.masthead nav { gap: clamp(.75rem, 1.4vw, 1.5rem); }
+.masthead nav a { font-size: .875rem; }
+.showcase { padding: 0; }
+/* Crop the narrow dark fixture at the left edge of the kitchen photo. */
+.showcase-slides > figure:first-child > img { transform: scale(1.025); transform-origin: center; }
+.showcase figcaption { font-family: var(--font-heading); font-size: clamp(1.875rem, 1.2rem + 2vw, 3rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.12; max-width: 24ch; bottom: 6rem; }
+.gallery-toolbar small { font-size: .75rem; letter-spacing: 0; max-width: 46ch; }
+.gallery-toolbar > div { font-size: .8125rem; }
+.photo-note { font-size: .8125rem; }
+.hero-note { padding-block: .65rem 0; }
+.section-heading { gap: var(--layout-gap); margin-bottom: 2rem; align-items: center; }
+.section-heading h2 { margin: 0; }
+.section-heading > p { margin: 0; max-width: 37ch; font-size: 1rem; }
+.photo-services { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+.photo-service figure { aspect-ratio: 4 / 3; margin-bottom: 1.1rem; }
+.photo-service p { line-height: 1.65; margin-bottom: 1rem; }
+.photo-service h3 { margin-top: .5rem; }
+.number { font-size: .75rem; }
+.project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.project-card:first-child { grid-row: auto; }
+.project-card img, .project-card:first-child img, .project-card:not(:first-child) img { aspect-ratio: 4 / 3; }
+.project-card:first-child img { object-position: center 65%; }
+.project-card h3 { margin-top: 1rem; }
+.project-card .text-link { margin-top: .4rem; }
+.shore-planning, .care-section, .people-section, .split { gap: var(--layout-gap); }
+.planning-list h3 { margin-top: 0; }
+.planning-list li { padding-block: 1rem; padding-left: 2.5rem; }
+.planning-list li::before { top: 1.15rem; }
+.planning-list p { font-size: 1rem; }
+.care-list > div { padding-block: 1rem; }
+.review-excerpt { margin-top: 1.5rem; }
+.review-excerpt p { font-size: 1.125rem; margin-bottom: .5rem; }
+.review-excerpt cite { font-size: .8125rem; }
+.cards { gap: 1.75rem; }
+.cards article { padding-block: 1.2rem 0; }
+.cards article p { margin-bottom: 0; }
+.portrait-placeholder { min-height: 340px; padding: 2rem; }
+.portrait-placeholder strong { font-family: var(--font-heading); font-size: var(--type-card); font-weight: 600; }
+.portrait-placeholder p { margin-top: 1rem; }
+#reviews > h2 { margin-inline: auto; margin-bottom: 2rem; }
+#reviews > p { margin-top: 1.5rem; }
+.faq > h2 { max-width: 900px; margin-bottom: 1.5rem; }
+summary { padding-block: 1.2rem; line-height: 1.5; }
+summary::after { top: .95rem; }
+.closing { padding-block: var(--section-space); }
+.closing h2 { margin-bottom: 1.5rem; }
+.closing .btn { padding: .9rem 1.6rem; }
+.service-photo { padding-block: 0; }
+.contact-grid { gap: var(--layout-gap); padding-top: var(--section-space); }
+.contact-actions { margin-block: 1.5rem; }
+form h2 { font-size: var(--type-card); line-height: 1.25; }
+label, form > p { font-size: .9375rem; }
+label { margin-block: 1rem; }
+input, select, textarea { font-size: 1rem; line-height: 1.5; padding: .75rem; }
+.quote-preview > summary { line-height: 1.5; }
+footer { padding-block: 3rem 2rem; }
+footer > a:first-child { font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: -.01em; }
+footer nav, footer p { font-size: .875rem; }
+footer p:last-child { font-size: .8125rem; }
+@media (max-width: 900px) {
+  .masthead { min-height: 84px; }
+  .masthead.menu-ready .menu-toggle { font-size: .875rem; }
+}
+@media (max-width: 760px) {
+  .home-intro { display: block; }
+  .home-intro h1 { margin-bottom: 1.25rem; }
+  .home-intro .lead { font-size: 1.0625rem; }
+  .section-heading > p { margin-top: 1rem; }
+  .photo-services, .project-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .showcase figcaption { bottom: 8.75rem; max-width: 20ch; }
+  .gallery-toolbar small { font-size: .75rem; line-height: 1.5; }
+  .gallery-toolbar > div { gap: .25rem; }
+  .portrait-placeholder { min-height: 280px; }
+  .mobile-contact a { font-size: .875rem; }
+  .review-invite { margin-top: 0; }
+}
+
+.mobile-gallery-hint { display: none; }
+
+/* Phone layouts are composed independently from the desktop grids. */
+@media (max-width: 760px) {
+  :root { --section-space: 2.75rem; --gutter: 1.25rem; scroll-padding-top: 6rem; }
+  section { padding-inline: var(--gutter); }
+  body { line-height: 1.6; }
+  .masthead { position: sticky; top: 0; z-index: 30; min-height: 76px; padding: .75rem var(--gutter); background: #f5f4eff5; backdrop-filter: blur(16px); }
+  .brand-row img { width: 106px; }
+  .masthead.menu-ready .menu-toggle { min-height: 44px; padding-inline: 1.1rem; background: white; }
+  .masthead.menu-ready nav.is-open { position: absolute; top: 100%; left: 0; width: 100%; padding: .75rem var(--gutter) 1.25rem; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 16px 24px -20px #24373d80; max-height: calc(100dvh - 160px); overflow-y: auto; overscroll-behavior: contain; }
+  .masthead.menu-ready nav a:not(.btn) { padding: .9rem .25rem; border-bottom: 1px solid var(--line); }
+  .showcase { margin: .75rem .75rem 0; border-radius: 12px; padding: 0; }
+  .showcase-slides { height: clamp(300px, 50svh, 460px); min-height: 0; }
+  .showcase figure { overflow: hidden; }
+  .showcase figure > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .showcase figure::after { inset: 55% 0 0; background: linear-gradient(transparent, #10272dba); }
+  .showcase figcaption { left: 1.25rem; right: 1.25rem; bottom: 1.25rem; max-width: none; font-size: 1.875rem; line-height: 1.1; }
+  .gallery-toolbar { position: relative; inset: auto; padding: .25rem .75rem; background: var(--ink); display: block; }
+  .gallery-toolbar small { display: none; }
+  .gallery-toolbar > div { width: 100%; justify-content: space-between; border: 0; padding: .25rem; background: none; backdrop-filter: none; gap: .25rem; }
+  .gallery-toolbar button { min-height: 44px; }
+  .gallery-toolbar [data-pause] { padding-inline: 1rem; }
+  .hero-note { padding: .6rem var(--gutter) 0; font-size: .75rem; }
+  .home-intro { padding-top: 2rem; }
+  .home-intro h1 { max-width: 22ch; font-size: clamp(2rem, 8.5vw, 2.75rem); line-height: 1.1; }
+  .home-intro > .btn { display: flex; width: 100%; }
+  .home-intro > .text-link { text-align: center; display: block; padding-block: .75rem; margin-top: .4rem; }
+  .section-heading { margin-bottom: 1.5rem; }
+  .section-heading > p { font-size: .9375rem; }
+  .photo-services { gap: 1.5rem; }
+  .photo-service { padding: 0 0 1rem; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fffdf8; }
+  .photo-service figure { border-radius: 0; aspect-ratio: 16 / 10; margin-bottom: 1rem; }
+  .photo-service > :not(figure) { margin-inline: 1.1rem; }
+  .photo-service .number { display: none; }
+  .photo-service h3 { margin-top: 0; }
+  .photo-service p { margin-bottom: .75rem; }
+  .photo-service .service-link { padding-top: .25rem; }
+  .mobile-gallery-hint { display: block; margin: -.25rem 0 1rem; font-size: .8125rem; color: #526165; }
+  .project-grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; gap: 1rem; padding: .25rem .25rem 1rem; scroll-snap-type: x mandatory; scroll-padding-inline: .25rem; overscroll-behavior-x: contain; }
+  .project-card { scroll-snap-align: start; }
+  .project-card:first-child { grid-row: auto; }
+  .project-card img, .project-card:first-child img, .project-card:not(:first-child) img { aspect-ratio: 4 / 3; }
+  .project-card > p { font-size: .9375rem; }
+  .project-card .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .shore-planning, .care-section { gap: 1.5rem; }
+  .planning-list li { padding-block: 1rem; }
+  .review-excerpt { margin-top: 1rem; }
+  .cards { gap: 0; }
+  .cards article { position: relative; padding: 1.25rem 0 1.25rem 2.5rem; }
+  .cards article .number { position: absolute; top: 1.5rem; left: 0; }
+  .cards article h3 { margin-top: 0; }
+  .people-section { gap: 1.5rem; }
+  .portrait-placeholder { min-height: 0; border-radius: 10px; padding: 1.5rem; }
+  .portrait-placeholder img { width: 120px; margin-bottom: 1rem; }
+  .portrait-placeholder strong { font-size: 1.25rem; }
+  .portrait-placeholder p { margin: .75rem 0 0; max-width: 35ch; }
+  .people-section .preview-label { font-size: .75rem; }
+  .faq > h2 { margin-bottom: 1rem; }
+  summary { padding-block: 1rem; }
+  summary::after { top: .75rem; }
+  .closing { padding: 2.5rem 1.5rem; }
+  .closing .btn { width: 100%; }
+  .service-photo { padding-block: 0; margin-top: 1.5rem; }
+  .service-photo img { aspect-ratio: 4 / 3; }
+  .contact-grid { padding-top: 2rem; }
+  .contact-actions .btn { justify-content: center; }
+  .quote-preview { padding-inline: .75rem; }
+  .quote-preview form { border: 0; box-shadow: none; padding: 1rem .5rem; }
+  .photo-dialog { width: calc(100% - 1rem); padding: .75rem; }
+  .photo-dialog img { max-height: 65dvh; }
+  footer { padding: 2.25rem var(--gutter) 1rem; margin-top: 1.5rem; }
+  footer > a:not(:first-child) { display: flex; align-items: center; min-height: 44px; margin: 0; }
+  footer nav { display: grid; gap: .25rem; font-size: 0; }
+  footer nav a { display: flex; align-items: center; min-height: 44px; font-size: .875rem; border-bottom: 1px solid var(--line); }
+  footer p:last-child { margin-top: 1.25rem; padding-top: 1rem; }
+  footer p:last-child a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mobile-contact { box-shadow: 0 -5px 20px #24373d08; gap: .5rem; padding-inline: var(--gutter); }
+}
