@@ -345,11 +345,16 @@ footer p:last-child { font-size: .8125rem; }
 .quote-photo-label span { display: block; font-size: .8125rem; }
 .quote-photo-label span:first-child { font-weight: 600; font-size: 1rem; }
 .site-footer { max-width: none; margin: 0; padding: 4rem max(1.25rem, calc((100vw - 1180px) / 2)) 1.5rem; background: #192e34; color: #d5dfdc; border: 0; }
-.footer-main { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; }
+.footer-main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.footer-brand { grid-column: 1 / -1; display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; column-gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-bottom: 2rem; border-bottom: 1px solid #ffffff25; }
+.footer-brand > a:first-child { grid-row: 1 / 3; display: block; }
+.site-footer .footer-brand p { grid-column: 2; grid-row: 1 / 3; }
+.footer-brand .footer-contact { grid-column: 3; align-self: end; }
+.footer-brand .footer-email { grid-column: 3; align-self: start; }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer p { color: #d5dfdc; }
 .site-footer a:hover { color: #e4c787; text-decoration: underline; text-underline-offset: .25em; }
-.footer-brand img { width: 180px; height: auto; background: transparent; }
+.footer-brand img { display: block; width: 180px; height: auto; background: transparent; }
 .site-footer .footer-brand p { max-width: 33ch; margin: 1.25rem 0; padding: 0; border: 0; font-size: .875rem; line-height: 1.7; }
 .footer-brand .footer-contact { display: block; font-size: 1.5rem; color: white; padding-block: .25rem; }
 .footer-brand .footer-email { display: inline-block; font-size: .875rem; padding-block: .5rem; overflow-wrap: anywhere; }
@@ -357,11 +362,21 @@ footer p:last-child { font-size: .8125rem; }
 .site-footer .footer-column h2 { font-family: inherit; font-size: .875rem; line-height: 1.5; letter-spacing: 0; font-weight: 600; color: white; margin: 0 0 1rem; }
 .site-footer .footer-column a { display: inline-flex; align-items: center; min-height: 44px; border: 0; font-size: .875rem; }
 .footer-area ul { list-style: none; margin: 0 0 .75rem; padding: 0; line-height: 1.9; }
+.footer-area li { min-height: 44px; display: flex; align-items: center; }
 .footer-bottom { display: flex; align-items: center; gap: 2rem; border-top: 1px solid #ffffff25; margin-top: 3rem; padding-top: 1rem; font-size: .75rem; }
 .site-footer .footer-bottom p { margin: 0 auto 0 0; padding: 0; border: 0; }
 .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 1300px) { .closing.quote-band { margin-inline: 1.5rem; } }
-@media (max-width: 1000px) { .footer-main { grid-template-columns: 1.4fr 1fr; } }
+@media (max-width: 1000px) {
+  .faq.faq-hub { grid-template-columns: 1fr; gap: 2rem; }
+  .faq-intro > p:not(.eyebrow) { max-width: 55ch; }
+  .faq-help { max-width: 32rem; }
+  .footer-brand { grid-template-columns: 160px minmax(0, 1fr); gap: 0 2.5rem; }
+  .footer-brand > a:first-child { grid-row: 1 / 4; }
+  .footer-brand img { width: 160px; }
+  .site-footer .footer-brand p { grid-column: 2; grid-row: 1; margin: 0 0 .75rem; max-width: 48ch; }
+  .footer-brand .footer-contact, .footer-brand .footer-email { grid-column: 2; }
+}
 @media (max-width: 760px) {
   .faq.faq-hub { grid-template-columns: 1fr; gap: 1.75rem; }
   .faq-help { margin-top: 1rem; padding-top: 1rem; }
@@ -379,9 +394,13 @@ footer p:last-child { font-size: .8125rem; }
   .site-footer { padding: 2.5rem 1.25rem 1rem; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
   .footer-brand, .footer-area { grid-column: 1 / -1; }
+  .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 1.5rem; }
+  .site-footer .footer-brand p { margin: 1.25rem 0 1rem; }
+  .footer-brand .footer-contact, .footer-brand .footer-email { align-self: auto; }
   .site-footer .footer-column h2 { font-size: .8125rem; }
   .site-footer .footer-column a { font-size: .8125rem; }
   .footer-area ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+  .footer-area li { min-height: auto; }
   .footer-bottom { flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 2rem; }
   .site-footer .footer-bottom p { flex-basis: 100%; }
 }
