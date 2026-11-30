@@ -1,0 +1,10 @@
+.error-page { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: 65vh; }
+.error-page h1 { font-size: clamp(2.5rem, 4.5vw, 4.5rem); max-width: 13ch; }
+.error-page p:not(.eyebrow) { max-width: 46ch; }
+.error-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; margin-block: 2rem; }
+.error-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; font-size: .875rem; }
+.error-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.error-page figure { margin: 0; }
+.error-page img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
+.error-page figcaption { margin-top: .75rem; font-size: .75rem; color: #526165; }
+@media (max-width: 900px) { .error-page { grid-template-columns: 1fr; } .error-page img { aspect-ratio: 16 / 9; } }
