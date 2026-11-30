@@ -308,13 +308,25 @@ footer p:last-child { font-size: .8125rem; }
   .mobile-contact { box-shadow: 0 -5px 20px #24373d08; gap: .5rem; padding-inline: var(--gutter); }
 }
 /* The final sections share one clear path from questions to contact. */
-.team-photo-examples { min-width: 0; display: grid; gap: 1.25rem; }
-.team-photo-examples > .preview-label { margin: 0; width: fit-content; line-height: 1.5; }
-.team-photo-examples figure { margin: 0; overflow: hidden; border: 1px solid #bdb6a7; border-radius: 12px; background: #f5f4ef; }
+.team-photo-examples { min-width: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(5, auto) auto; }
+.team-photo-examples figure { position: relative; margin: 0; overflow: hidden; border-radius: 12px; background: #f5f4ef; }
+.team-photo-examples figure:first-of-type { grid-column: 1 / 8; grid-row: 1 / 5; align-self: start; }
+.team-photo-examples figure:last-of-type { grid-column: 5 / 9; grid-row: 4 / 6; margin-top: -2rem; border: 5px solid var(--sand); border-radius: 12px; }
 .team-photo-examples img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.team-photo-examples figcaption { padding: 1rem 1.25rem; font-size: .8125rem; line-height: 1.6; color: #526165; }
-.team-photo-examples figcaption strong { display: block; margin-bottom: .25rem; color: var(--ink); font-size: .9375rem; }
-.people-section:has(.team-photo-examples) { align-items: start; }
+.team-photo-examples figcaption { position: absolute; bottom: .6rem; left: .6rem; padding: .25rem .65rem; border-radius: 4px; font-size: .75rem; background: #f5f4eff0; color: var(--ink); }
+.team-photo-examples figcaption strong { font-weight: 500; }
+.team-disclosure { grid-column: 1 / -1; grid-row: 6; margin: .75rem 0 0; font-size: .75rem; line-height: 1.5; color: #526165; }
+.people-section:has(.team-photo-examples) { align-items: center; }
+.team-intro > p:not(.eyebrow) { max-width: 43ch; }
+.team-photo-guide { margin-top: 1.5rem; border-top: 1px solid #bdb6a7; }
+.team-photo-guide summary { font-size: .8125rem; font-weight: 500; }
+.team-photo-guide p { font-size: .8125rem; line-height: 1.65; }
+@media (max-width: 900px) {
+  .people-section:has(.team-photo-examples) { grid-template-columns: 1fr; }
+  .team-photo-examples { max-width: 600px; width: 100%; }
+  .team-intro { grid-row: 1; }
+  .team-intro h2 { max-width: none; }
+}
 .faq.faq-hub { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); }
 .faq-hub > * { max-width: none; margin: 0; }
 .faq-intro h2 { margin-bottom: 1.25rem; }
