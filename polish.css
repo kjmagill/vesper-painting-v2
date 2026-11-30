@@ -80,8 +80,8 @@ main:focus { outline: none; }
 /* Theme the embedded reviews using the provider's stable public class names. */
 #reviews .jf-reviews-header-card,
 #reviews .jf-reviews-card {
-  background: #e4ece4;
-  border: 1px solid #c3d0c4;
+  background: var(--sand, #e9e2d5);
+  border: 1px solid #cec4b3;
   box-shadow: 0 5px 16px #24373d08;
 }
 #reviews .jf-reviews-header-title,
