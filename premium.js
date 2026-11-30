@@ -5,16 +5,27 @@ if (navigation) {
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'menu-toggle';
-  toggle.textContent = 'Menu +';
+  toggle.textContent = 'Menu';
   navigation.id = 'main-navigation';
   toggle.setAttribute('aria-controls', navigation.id);
   toggle.setAttribute('aria-expanded', 'false');
   const setOpen = (open) => {
     navigation.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Close menu' : 'Menu +';
+    toggle.textContent = open ? 'Close menu' : 'Menu';
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  toggle.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    setOpen(true);
+    navigation.querySelector('a').focus();
+  });
+  masthead.addEventListener('focusout', () => {
+    requestAnimationFrame(() => {
+      if (!masthead.contains(document.activeElement)) setOpen(false);
+    });
+  });
   masthead.insertBefore(toggle, navigation);
   masthead.classList.add('menu-ready');
   masthead.addEventListener('keydown', (event) => {
@@ -100,3 +111,27 @@ if (faqFilters) {
 document.querySelectorAll('[data-current-year]').forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
+
+// Give repeated gallery links meaningful names and explicit phone-size controls.
+document.querySelectorAll('[data-project-photo]').forEach((link) => {
+  link.setAttribute('aria-label', `View photo: ${link.dataset.photoCaption}`);
+});
+const projectGrid = document.querySelector('.project-grid');
+if (projectGrid) {
+  const controls = document.createElement('div');
+  controls.className = 'gallery-nav';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', 'Browse project photos');
+  [-1, 1].forEach((direction) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = direction < 0 ? '\u2190' : '\u2192';
+    button.setAttribute('aria-label', direction < 0 ? 'Scroll to previous project' : 'Scroll to next project');
+    button.addEventListener('click', () => {
+      const card = projectGrid.querySelector('article');
+      projectGrid.scrollBy({ left: direction * (card.getBoundingClientRect().width + parseFloat(getComputedStyle(projectGrid).columnGap)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+    controls.append(button);
+  });
+  projectGrid.before(controls);
+}
