@@ -37,7 +37,7 @@
 .area-service-grid > a:hover { border-color: #71846d; }
 .area-close { text-align: center; background: #ece9df; }
 .area-close p { margin-inline: auto; max-width: 48ch; }
-.area-close h2 { margin-bottom: 1.5rem; }
+.area-close h2 { margin: 0 auto 1.5rem; }
 .area-call { display: block; margin-top: 1.25rem; font-size: .9rem; }
 @media (max-width: 900px) {
  .area-hero-grid { grid-template-columns: 1fr; gap: 2rem; }
