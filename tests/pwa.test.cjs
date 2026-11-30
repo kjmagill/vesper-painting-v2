@@ -6,8 +6,8 @@ const fs = require('node:fs');
 function app({installed=true, online=true, scroll=0, excluded=false}={}) {
   const events = {}, nodes = [], listeners = {};
   class Element {
-    constructor(){this.hidden=false;this.textContent='';this.handlers={};this.parentElement=null;}
-    setAttribute(){} append(...items){nodes.push(...items);} addEventListener(name, fn){this.handlers[name]=fn;}
+    constructor(){this.hidden=false;this.textContent='';this.handlers={};this.parentElement=null;this.children=[];this.classList={add(){},toggle(){}};this.style={setProperty(){}};}
+    setAttribute(){} append(...items){nodes.push(...items);this.children.push(...items);} addEventListener(name, fn){this.handlers[name]=fn;}
     closest(){return excluded ? {} : null;}
   }
   const body = new Element(), root = {classList:{toggle(){}}};
@@ -15,27 +15,29 @@ function app({installed=true, online=true, scroll=0, excluded=false}={}) {
   const document = {body,documentElement:root,createElement:()=>new Element(),querySelectorAll:()=>[form],querySelector:s=>s==='.masthead nav'?nav:null,addEventListener:(name,fn)=>events[name]=fn};
   let reloads=0, probes=0;
   const window = {scrollY:scroll,isSecureContext:false,addEventListener:(n,f)=>listeners[n]=f,confirm:()=>false};
-  const context = {document,window,navigator:{onLine:online},matchMedia:()=>({matches:installed}),Element,getComputedStyle:()=>({overflowX:'visible',overflowY:'visible'}),setTimeout,clearTimeout,AbortController,Date,location:{reload:()=>reloads++},fetch:async()=>{probes++;return {ok:true}}};
+  let now=1000;
+  const context = {document,window,navigator:{onLine:online},matchMedia:()=>({matches:installed}),Element,getComputedStyle:()=>({overflowX:'visible',overflowY:'visible'}),setTimeout,clearTimeout,AbortController,Date:{now:()=>now},location:{reload:()=>reloads++},fetch:async()=>{probes++;return {ok:true}}};
   vm.runInNewContext(fs.readFileSync('pwa.js','utf8'),context);
-  function gesture(distance, dx=0, cancel=false, touches=1) {
+  function gesture(distance, dx=0, cancel=false, touches=1, settleTop=true) {
+    if(settleTop) now+=350;
     const target=new Element();target.parentElement=body;
     events.touchstart?.({target,touches:Array.from({length:touches},()=>({clientX:0,clientY:0}))});
     events.touchmove?.({touches:Array.from({length:touches},()=>({clientX:dx,clientY:distance})),cancelable:true,preventDefault(){}});
     events[cancel?'touchcancel':'touchend']?.({});
   }
-  return {events,nodes,form,gesture,get reloads(){return reloads},get probes(){return probes}};
+  return {events,nodes,form,gesture,window,listeners,get reloads(){return reloads},get probes(){return probes}};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 test('standalone downward pull refreshes once; browser tabs keep native gestures',async()=>{
- const a=app();a.gesture(100);await settle();assert.equal(a.reloads,1);
+ const a=app();a.gesture(140);await settle();assert.equal(a.reloads,1);
  const b=app({installed:false});assert.equal(b.events.touchstart,undefined);
 });
 test('short, horizontal, canceled, multi-touch and below-top gestures do not refresh',async()=>{
- for(const args of [[30,0,false,1],[100,150,false,1],[100,0,true,1],[100,0,false,2]]){const a=app();a.gesture(...args);await settle();assert.equal(a.reloads,0);}
- for(const options of [{scroll:30},{excluded:true},{online:false}]){const a=app(options);a.gesture(100);await settle();assert.equal(a.reloads,0);assert.equal(a.probes,0);}
+ for(const args of [[30,0,false,1],[140,180,false,1],[140,0,true,1],[140,0,false,2]]){const a=app();a.gesture(...args);await settle();assert.equal(a.reloads,0);}
+ for(const options of [{scroll:30},{excluded:true},{online:false}]){const a=app(options);a.gesture(140);await settle();assert.equal(a.reloads,0);assert.equal(a.probes,0);}
 });
 test('declining refresh preserves unsent form entries',async()=>{
- const a=app();a.form.handlers.input();a.gesture(100);await settle();assert.equal(a.reloads,0);assert.equal(a.probes,0);
+ const a=app();a.form.handlers.input();a.gesture(140);await settle();assert.equal(a.reloads,0);assert.equal(a.probes,0);
 });
 
 function worker() {
@@ -57,4 +59,10 @@ test('online requests prefer fresh content and bypass caching for refresh probes
  assert.equal(await w.get('/site.webmanifest?refresh=1'),undefined);
  assert.equal(await w.get('/contact',{method:'POST'}),undefined);
  assert.equal(w.requestCount,1);
+});
+
+test('returning to the top must settle before a new pull can start', async()=>{
+ const a=app();a.window.scrollY=200;a.listeners.scroll();a.window.scrollY=0;a.listeners.scroll();
+ a.gesture(140,0,false,1,false);await settle();assert.equal(a.reloads,0);
+ a.gesture(140);await settle();assert.equal(a.reloads,1);
 });

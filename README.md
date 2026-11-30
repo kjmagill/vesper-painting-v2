@@ -37,7 +37,7 @@ approved portrait and bio before final launch.
 
 ## Installed app
 
-- `pwa.js` adds standalone-only pull-to-refresh and a menu refresh control. Pull from noninteractive content at the top of the page and release after 90 CSS pixels. Form edits require confirmation before refreshing.
+- `pwa.js` adds standalone-only pull-to-refresh and a menu refresh control. Pull from noninteractive content at the top of the page and release after 120 CSS pixels, after the page has settled at the top for 300ms. The first 32 pixels are a dead zone before the page starts moving. Form edits require confirmation before refreshing.
 - `pwa.css` handles safe areas, refresh feedback, and offline/update notices.
 - `sw.js` precaches core pages and presentation assets. Same-origin GETs for pages and assets use network first with a 10-second timeout and cached fallback. Up to 60 additional visited assets are kept. Third-party widgets, submissions, and the connectivity probe are not cached.
 - Updates wait for the visitor to choose refresh or “Update now”; background checks never reload a page automatically. Increment the worker cache version when changing the precached asset set.

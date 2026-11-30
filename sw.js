@@ -1,4 +1,4 @@
-const CACHE = 'vesper-offline-v1';
+const CACHE = 'vesper-offline-v2';
 const CORE = [
   '/', '/contact', '/service-areas', '/interior-painting', '/exterior-painting', '/cabinet-refinishing', '/privacy', '/offline.html',
   '/premium.css', '/showcase.css', '/coastal.css', '/polish.css', '/footer.css', '/service-areas.css', '/pwa.css',

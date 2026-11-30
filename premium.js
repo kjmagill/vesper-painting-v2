@@ -10,7 +10,7 @@ if (navigation) {
     const arrow = document.createElement('span');
     arrow.className = 'menu-link-arrow';
     arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = '\u2197';
+    arrow.textContent = '\u2197\uFE0E';
     link.append(arrow);
   });
   const call = navigation.querySelector('.header-call');

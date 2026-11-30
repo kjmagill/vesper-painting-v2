@@ -9,3 +9,16 @@ html.installed-app { overscroll-behavior-y: none; scroll-padding-top: calc(7rem 
 .app-refresh-button { min-height: 44px; padding: .5rem .75rem; border: 1px solid #b8c4bb; background: transparent; color: #24373d; border-radius: 5px; cursor: pointer; font-size: .8125rem; }
 @media (max-width: 760px) { .app-notice { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 @media (display-mode: standalone) and (min-width: 761px) { body { padding-bottom: env(safe-area-inset-bottom); } }
+
+/* Reveal a quiet refresh well while the page follows the finger. */
+.installed-app .pull-refresh { top: 0; left: 0; right: 0; transform: none; height: var(--pull-reveal, 0px); padding: 0 1rem; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; box-shadow: none; background: #e6ebe5; color: #40594e; font-size: .8125rem; letter-spacing: .02em; z-index: 0; overflow: hidden; }
+.installed-app .pull-refresh[hidden] { display: none; }
+.installed-app .pull-surface { translate: 0 var(--pull-offset, 0px); transition: translate 220ms ease-out; }
+.installed-app.pull-dragging .pull-surface { transition: none; }
+@media (prefers-reduced-motion: reduce) { .installed-app .pull-surface { transition: none; } }
+@media (max-width: 900px) {
+ .masthead.menu-ready nav .app-refresh-button { margin-top: .75rem; width: 100%; min-height: 48px; border-radius: 30px; background: #e5eae2; border: 1px solid #bdc9bb; color: #30483e; font-size: .9375rem; font-weight: 500; }
+ .masthead.menu-ready nav .app-refresh-button:hover { background: #d6dfd1; }
+ body:has(.masthead nav.is-open) { overflow: hidden; }
+ body:has(.masthead nav.is-open) main, body:has(.masthead nav.is-open) .site-footer { visibility: hidden; }
+}
