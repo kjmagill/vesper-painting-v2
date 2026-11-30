@@ -1,5 +1,5 @@
 /* Shared compact footer. Keep navigation and contact details easy to scan. */
-.site-footer { padding: 2.75rem max(1.25rem, calc((100vw - 1280px) / 2)) 1rem; background: #192e34; border-top: 1px solid #ffffff12; }
+.site-footer { padding: var(--section-space) max(1.25rem, calc((100vw - 1280px) / 2)) 1rem; background: #192e34; border-top: 1px solid #ffffff12; }
 .footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
 .footer-brand { grid-column: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 0; border: 0; }
 .footer-brand > a:first-child { grid-row: auto; }
@@ -26,7 +26,6 @@
  .footer-area > a { max-width: 16ch; }
 }
 @media (max-width: 700px) {
- .site-footer { padding-top: 1.75rem; }
  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
  .footer-brand { grid-column: 1 / -1; display: grid; grid-template-columns: 112px 1fr; column-gap: 1.25rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #ffffff25; }
  .footer-brand > a:first-child { grid-column: 1; grid-row: 1 / 3; }
