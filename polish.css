@@ -76,3 +76,31 @@ main:focus { outline: none; }
 
 /* Soften the black header artwork against the warm page background. */
 .masthead .brand-row img { opacity: .86; }
+
+/* Theme the embedded reviews using the provider's stable public class names. */
+#reviews .jf-reviews-header-card,
+#reviews .jf-reviews-card {
+  background: #e4ece4;
+  border: 1px solid #c3d0c4;
+  box-shadow: 0 5px 16px #24373d08;
+}
+#reviews .jf-reviews-header-title,
+#reviews .jf-reviews-score,
+#reviews .jf-reviews-reviewer-name { color: #24373d; }
+#reviews .jf-reviews-content-text,
+#reviews .jf-reviews-count,
+#reviews .jf-reviews-review-date { color: #526165; }
+#reviews .jf-reviews-read-more { color: #284f59; }
+
+/* Service-page closing sections follow the same gutters and rhythm as the page. */
+.service-closing > .btn { margin-bottom: 1.5rem; }
+.service-closing > p:last-child { margin-bottom: 0; font-size: .9375rem; }
+main > .review-invite {
+  margin: 0;
+  padding: var(--section-space) max(var(--gutter), calc((100% - var(--content)) / 2));
+  border: 0;
+  border-radius: 0;
+  background: #eee9de;
+}
+.review-invite > p { max-width: 60ch; margin-bottom: 1rem; }
+.review-invite > a { display: inline-flex; align-items: center; min-height: 44px; }
