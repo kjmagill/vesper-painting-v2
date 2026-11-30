@@ -5,14 +5,19 @@ if (navigation) {
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'menu-toggle';
-  toggle.textContent = 'Menu';
+  const toggleLabel = document.createElement('span');
+  toggleLabel.textContent = 'Menu';
+  const toggleIcon = document.createElement('span');
+  toggleIcon.className = 'menu-icon';
+  toggleIcon.setAttribute('aria-hidden', 'true');
+  toggle.append(toggleLabel, toggleIcon);
   navigation.id = 'main-navigation';
   toggle.setAttribute('aria-controls', navigation.id);
   toggle.setAttribute('aria-expanded', 'false');
   const setOpen = (open) => {
     navigation.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Close menu' : 'Menu';
+    toggleLabel.textContent = open ? 'Close menu' : 'Menu';
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   toggle.addEventListener('keydown', (event) => {
