@@ -73,3 +73,6 @@ main:focus { outline: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
 @media (forced-colors: active) { .btn, .cards article, .faq-item, .care-list > div { border: 1px solid CanvasText; } }
+
+/* Soften the black header artwork against the warm page background. */
+.masthead .brand-row img { opacity: .86; }
