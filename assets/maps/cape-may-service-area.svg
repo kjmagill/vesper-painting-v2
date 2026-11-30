@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 680" role="img" aria-labelledby="title description">
+<title id="title">Vesper Painting at the South Jersey shore</title>
+<desc id="description">A simplified coastal map of Cape May County, New Jersey. Six service locations are marked from north to south: Ocean City, Sea Isle City, Avalon, Stone Harbor, The Wildwoods, and Cape May. The mainland, barrier islands, Delaware Bay, and Atlantic Ocean are labeled. Illustrative geography, not for navigation.</desc>
+<rect width="640" height="680" fill="#edf2f1"/>
+<!-- Original schematic coastline and barrier islands, simplified for legibility. -->
+<g fill="#e3e5db" stroke="#a4b1a8" stroke-width="1.4" stroke-linejoin="round">
+<path d="M-10 30L50 35 79 28 105 40 130 36 154 48 188 44 212 55 238 49 262 58 289 51 311 59 338 52 357 62 376 55 395 65 415 58 437 66 428 91 410 106 407 126 390 139 386 157 368 165 362 187 343 194 343 214 325 222 319 244 308 256 311 274 298 286 282 289 277 309 261 320 266 335 255 353 239 356 240 373 224 389 220 409 205 417 203 438 183 449 177 465 159 474 163 494 146 507 142 521 121 531 103 530 88 540 67 534 60 520 65 499 61 476 71 454 78 433 86 414 90 391 98 374 100 353 111 331 115 309 109 290 103 268 91 250 74 239 70 221 57 210 41 208 21 195 -10 197Z"/>
+<path d="M457 -10L484 2 471 24 452 36 440 54 423 50 427 33 442 23Z"/>
+<path d="M485 43C496 38 504 43 500 54L481 73 460 86 446 109 432 134 417 155 402 171 388 173 391 159 405 148 411 131 426 119 432 101 447 91 454 76 470 65Z" fill="#c6d0bf"/>
+<path d="M383 183L393 186 383 202 368 218 358 239 344 257 329 271 319 271 320 258 331 246 336 230 349 221 354 205 369 198Z" fill="#c6d0bf"/>
+<path d="M310 287L322 285 329 291 318 307 308 328 293 350 282 374 269 390 256 395 252 389 261 373 267 352 280 339 282 322 295 311 297 297Z" fill="#c6d0bf"/>
+<path d="M249 410L261 405 270 412 264 427 251 441 240 460 224 475 205 492 187 497 184 486 198 470 207 449 223 439 233 420Z" fill="#c6d0bf"/>
+<path d="M62 542L82 549 101 544 116 549 135 542 151 543 166 532 176 534 171 548 155 560 138 565 124 577 104 581 88 590 67 587 51 592 46 583 52 569 49 556Z" fill="#c6d0bf"/>
+</g>
+<!-- Small back-bay landforms give the islands context without street-map noise. -->
+<g fill="#dce2d7" stroke="#b8c3b9" stroke-width=".8"><path d="M367 177L377 175 373 189 361 197 357 192Z"/><path d="M313 238L325 232 321 246 313 253Z"/><path d="M283 304L291 298 287 314 276 324 273 316Z"/><path d="M239 375L247 368 249 380 238 394 232 390Z"/><path d="M184 459L197 452 193 465 182 474 176 471Z"/><path d="M158 512L174 500 181 503 174 515 162 521Z"/></g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#727d73" text-anchor="middle">
+<text x="204" y="196" font-size="13" letter-spacing="3">CAPE MAY COUNTY</text>
+<text x="199" y="225" font-size="24" fill="#536356">Mainland</text>
+<text x="208" y="248" font-size="11" letter-spacing="2">NEW JERSEY</text>
+<text x="53" y="352" font-size="15" font-style="italic" transform="rotate(-72 53 352)" fill="#6d8588">Delaware Bay</text>
+<text x="477" y="538" font-size="17" font-style="italic" fill="#6d8588">Atlantic Ocean</text>
+<text x="475" y="560" font-size="10" letter-spacing="2.5" fill="#6d8588">SOUTH JERSEY SHORE</text>
+<text x="209" y="326" font-size="10" letter-spacing="1.5" transform="rotate(-57 209 326)">BACK BAYS</text>
+</g>
+<g fill="none" stroke="#788e82" stroke-width="1"><path d="M441 118H480V136H500"/><path d="M354 235H409"/><path d="M304 321H368"/><path d="M274 371H337"/><path d="M229 456H291"/><path d="M110 567H199"/></g>
+<g fill="#2e5145" stroke="#fafbf7" stroke-width="3"><circle cx="441" cy="118" r="6"/><circle cx="354" cy="235" r="6"/><circle cx="304" cy="321" r="6"/><circle cx="274" cy="371" r="6"/><circle cx="229" cy="456" r="6"/><circle cx="110" cy="567" r="6"/></g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#243d35">
+<text x="504" y="128">Ocean</text><text x="504" y="154">City</text>
+<text x="419" y="243">Sea Isle City</text>
+<text x="378" y="329">Avalon</text>
+<text x="347" y="379">Stone Harbor</text>
+<text x="301" y="464">The Wildwoods</text>
+<text x="209" y="575">Cape May</text>
+</g>
+<g transform="translate(572 55)" stroke="#6b7e73" fill="none"><path d="M0 34V0M-5 8L0 0 5 8" stroke-width="1.2"/><text x="0" y="-10" text-anchor="middle" stroke="none" fill="#536356" font-family="Arial, sans-serif" font-size="11">N</text></g>
+<path d="M32 625H608" stroke="#cdd6d0"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#5c6d63"><text x="32" y="650" font-size="11" letter-spacing="1.5">VESPER PAINTING</text><text x="608" y="650" text-anchor="end" font-size="11">Coastal service area</text></g>
+</svg>
