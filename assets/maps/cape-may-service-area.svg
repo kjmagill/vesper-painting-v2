@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 680" role="img" aria-labelledby="title description">
 <title id="title">Vesper Painting at the South Jersey shore</title>
 <desc id="description">A simplified coastal map of Cape May County, New Jersey. Six service locations are marked from north to south: Ocean City, Sea Isle City, Avalon, Stone Harbor, The Wildwoods, and Cape May. The mainland, barrier islands, Delaware Bay, and Atlantic Ocean are labeled. Illustrative geography, not for navigation.</desc>
+<style>@media (max-width: 480px) { .service-labels { font-size: 28px; } }</style>
 <rect width="640" height="680" fill="#edf2f1"/>
 <!-- Original schematic coastline and barrier islands, simplified for legibility. -->
 <g fill="#e3e5db" stroke="#a4b1a8" stroke-width="1.4" stroke-linejoin="round">
@@ -25,7 +26,7 @@
 </g>
 <g fill="none" stroke="#788e82" stroke-width="1"><path d="M441 118H480V136H500"/><path d="M354 235H409"/><path d="M304 321H368"/><path d="M274 371H337"/><path d="M229 456H291"/><path d="M110 567H199"/></g>
 <g fill="#2e5145" stroke="#fafbf7" stroke-width="3"><circle cx="441" cy="118" r="6"/><circle cx="354" cy="235" r="6"/><circle cx="304" cy="321" r="6"/><circle cx="274" cy="371" r="6"/><circle cx="229" cy="456" r="6"/><circle cx="110" cy="567" r="6"/></g>
-<g font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#243d35">
+<g class="service-labels" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#243d35">
 <text x="504" y="128">Ocean</text><text x="504" y="154">City</text>
 <text x="419" y="243">Sea Isle City</text>
 <text x="378" y="329">Avalon</text>
