@@ -2,6 +2,24 @@
 const masthead = document.querySelector('.masthead');
 const navigation = masthead?.querySelector('nav');
 if (navigation) {
+  const menuIntro = document.createElement('p');
+  menuIntro.className = 'menu-intro';
+  menuIntro.textContent = 'Your home. A fresh start.';
+  navigation.prepend(menuIntro);
+  navigation.querySelectorAll('a:not(.btn):not(.header-call)').forEach((link) => {
+    const arrow = document.createElement('span');
+    arrow.className = 'menu-link-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '\u2197';
+    link.append(arrow);
+  });
+  const call = navigation.querySelector('.header-call');
+  if (call) {
+    const label = document.createElement('span');
+    label.className = 'menu-call-label';
+    label.textContent = 'Talk with Matt';
+    call.prepend(label);
+  }
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'menu-toggle';
