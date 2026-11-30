@@ -34,3 +34,12 @@ The quote form is deliberately preview-only. Calls and email are the active
 contact methods until a handler is configured. Project photography is now supplied
 by Matt, with usage permission confirmed. The team introduction still needs an
 approved portrait and bio before final launch.
+
+## Installed app
+
+- `pwa.js` adds standalone-only pull-to-refresh and a menu refresh control. Pull from noninteractive content at the top of the page and release after 90 CSS pixels. Form edits require confirmation before refreshing.
+- `pwa.css` handles safe areas, refresh feedback, and offline/update notices.
+- `sw.js` precaches core pages and presentation assets. Same-origin GETs for pages and assets use network first with a 10-second timeout and cached fallback. Up to 60 additional visited assets are kept. Third-party widgets, submissions, and the connectivity probe are not cached.
+- Updates wait for the visitor to choose refresh or “Update now”; background checks never reload a page automatically. Increment the worker cache version when changing the precached asset set.
+- `offline.html` provides contact information when an uncached page is requested offline.
+- Run `node --test tests/pwa.test.cjs` for gesture guards and cache behavior. Real iPhone Home Screen gesture/status-bar checks still require an installed app on a device; browser emulation does not replace that check.

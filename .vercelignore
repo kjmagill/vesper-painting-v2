@@ -5,3 +5,5 @@ scripts/
 LAUNCH-CHECKLIST.md
 assets/projects/TEAM-PHOTO-REFERENCES.md
 assets/projects/manifest.json
+
+tests/
